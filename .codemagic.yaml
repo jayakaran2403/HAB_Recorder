@@ -1,0 +1,36 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    instance_type: mac_mini_m1
+    max_build_duration: 120
+
+    environment:
+      android_signing:
+        - release_key
+      vars:
+        FLUTTER_VERSION: "stable"
+      flutter: default
+      xcode: default
+      java: default
+
+    scripts:
+      - name: Get Flutter dependencies
+        script: flutter pub get
+
+      - name: Build APK
+        script: flutter build apk --release
+
+      - name: Build App Bundle
+        script: flutter build appbundle --release
+
+    artifacts:
+      - build/app/outputs/**/*.apk
+      - build/app/outputs/**/*.aab
+
+    publishing:
+      email:
+        recipients:
+          - dev@example.com
+        notify:
+          success: true
+          failure: true

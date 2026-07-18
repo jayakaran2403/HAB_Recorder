@@ -1,0 +1,65 @@
+name: employee_call_recorder
+description: "Record business calls with metadata tagging for field employees."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  riverpod: ^2.4.0
+  flutter_riverpod: ^2.4.0
+
+  # Local Storage
+  sqflite: ^2.3.0
+  path_provider: ^2.1.0
+  shared_preferences: ^2.2.0
+
+  # Networking
+  dio: ^5.3.0
+  http: ^1.1.0
+
+  # Location
+  geolocator: ^10.0.0
+  geocoding: ^2.1.0
+
+  # Permissions
+  permission_handler: ^11.4.0
+
+  # UI
+  google_fonts: ^6.1.0
+  intl: ^0.19.0
+  cached_network_image: ^3.3.0
+
+  # Logging & Crash Reporting
+  firebase_core: ^2.24.0
+  firebase_crashlytics: ^3.4.0
+  logger: ^2.1.0
+
+  # File handling
+  file_picker: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.0
+  riverpod_generator: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: GoogleSans
+      fonts:
+        - asset: assets/fonts/GoogleSans-Regular.ttf
+        - asset: assets/fonts/GoogleSans-Bold.ttf
+          weight: 700
